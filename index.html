@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Haldar Automation — Bangla & Banglish AI Order Bots for F-Commerce</title>
+<meta name="description" content="24/7 Bangla & Banglish AI order bots for Facebook Messenger & WhatsApp. Orders go straight to Google Sheets with instant Telegram alerts. Built for Bangladeshi F-commerce.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script>
+tailwind.config={theme:{extend:{fontFamily:{sans:['Inter','Hind Siliguri','sans-serif']},colors:{ink:'#0b1320',slate2:'#111c2e',line:'#22314a',em:'#10d98a'}}}}
+</script>
+<style>
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:#0b1320;color:#e2e8f0;font-family:Inter,'Hind Siliguri',sans-serif}
+.bn body,html[lang=bn] body{font-family:'Hind Siliguri',Inter,sans-serif}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s}
+.rv.in{opacity:1;transform:none}
+.msg{animation:pop .25s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.dot{animation:blink 1s infinite}.dot:nth-child(2){animation-delay:.15s}.dot:nth-child(3){animation-delay:.3s}
+@keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+.faq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s}
+.faq-a.open{grid-template-rows:1fr}
+.faq-a>div{overflow:hidden}
+.cell{transition:background .4s,color .4s}
+.flash{background:rgba(16,217,138,.25)!important}
+:focus-visible{outline:2px solid #10d98a;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body class="antialiased">
+
+<!-- NAV -->
+<header class="fixed top-0 inset-x-0 z-40 bg-ink/90 backdrop-blur border-b border-line">
+  <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+    <a href="#top" class="flex items-center gap-2 font-extrabold text-lg tracking-tight">
+      <span class="w-8 h-8 rounded-lg bg-em text-ink grid place-items-center"><i data-lucide="bot" class="w-5 h-5"></i></span>Haldar Automation
+    </a>
+    <nav class="hidden md:flex gap-6 text-sm text-slate-300">
+      <a class="hover:text-em" href="#how" data-i18n="nav_how"></a>
+      <a class="hover:text-em" href="#demo" data-i18n="nav_demo"></a>
+      <a class="hover:text-em" href="#pricing" data-i18n="nav_price"></a>
+      <a class="hover:text-em" href="#faq" data-i18n="nav_faq"></a>
+    </nav>
+    <div class="flex items-center gap-2">
+      <div class="flex rounded-full border border-line text-xs font-semibold overflow-hidden" role="group" aria-label="Language">
+        <button id="l-en" class="px-3 py-1.5" onclick="setLang('en')">EN</button>
+        <button id="l-bn" class="px-3 py-1.5" onclick="setLang('bn')">বাংলা</button>
+      </div>
+      <a href="https://wa.me/8801774460656" target="_blank" rel="noopener" class="bg-em text-ink font-semibold text-sm px-3 sm:px-4 py-2 rounded-lg hover:brightness-110 flex items-center gap-1.5">
+        <i data-lucide="message-circle" class="w-4 h-4"></i><span data-i18n="nav_cta"></span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<section class="pt-28 pb-16 px-4">
+  <div class="max-w-4xl mx-auto text-left sm:text-center">
+    <h1 class="text-4xl sm:text-6xl font-extrabold leading-[1.1] tracking-tight" data-i18n="h1"></h1>
+    <p class="mt-6 text-lg text-slate-300 max-w-2xl sm:mx-auto leading-relaxed" data-i18n="sub"></p>
+    <div class="mt-8 flex flex-col sm:flex-row gap-3 sm:justify-center">
+      <a href="https://wa.me/8801774460656?text=Assalamu%20alaikum%2C%20I%20want%20a%20free%201-min%20demo%20of%20the%20AI%20order%20bot." target="_blank" rel="noopener" class="bg-em text-ink font-bold px-6 py-3.5 rounded-xl hover:brightness-110 text-center" data-i18n="cta1"></a>
+      <a href="#demo" class="border border-em/60 text-em font-semibold px-6 py-3.5 rounded-xl hover:bg-em/10 text-center" data-i18n="cta2"></a>
+    </div>
+    <ul class="mt-10 flex flex-wrap sm:justify-center gap-3 text-sm">
+      <li class="flex items-center gap-2 bg-slate2 border border-line rounded-full px-4 py-2"><i data-lucide="clock" class="w-4 h-4 text-em"></i><span data-i18n="b1"></span></li>
+      <li class="flex items-center gap-2 bg-slate2 border border-line rounded-full px-4 py-2"><i data-lucide="languages" class="w-4 h-4 text-em"></i><span data-i18n="b2"></span></li>
+      <li class="flex items-center gap-2 bg-slate2 border border-line rounded-full px-4 py-2"><i data-lucide="wallet" class="w-4 h-4 text-em"></i><span data-i18n="b3"></span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- DEMO -->
+<section id="demo" class="py-16 px-4 bg-slate2/50 border-y border-line">
+  <div class="max-w-6xl mx-auto rv">
+    <h2 class="text-3xl sm:text-4xl font-extrabold" data-i18n="demo_h"></h2>
+    <p class="mt-3 text-slate-400 max-w-xl" data-i18n="demo_p"></p>
+    <div class="mt-8 grid lg:grid-cols-2 gap-6">
+      <!-- chat -->
+      <div class="rounded-2xl border border-line bg-ink overflow-hidden flex flex-col h-[540px]">
+        <div class="px-4 py-3 bg-slate2 border-b border-line flex items-center gap-3">
+          <span class="w-9 h-9 rounded-full bg-em/20 text-em grid place-items-center font-bold">R</span>
+          <div class="leading-tight"><div class="font-semibold text-sm">Rupa Fashion House</div><div class="text-xs text-em flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-em"></span>AI Bot · Online</div></div>
+          <button onclick="resetChat()" class="ml-auto text-xs text-slate-400 hover:text-em flex items-center gap-1"><i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i><span data-i18n="reset"></span></button>
+        </div>
+        <div id="chat" class="flex-1 overflow-y-auto p-4 space-y-2.5 text-sm"></div>
+        <div id="chips" class="px-3 pt-2 flex flex-wrap gap-2"></div>
+        <form id="cform" class="p-3 flex gap-2">
+          <input id="cin" autocomplete="off" class="flex-1 bg-slate2 border border-line rounded-full px-4 py-2.5 text-sm placeholder-slate-500" data-i18n-ph="ph_chat">
+          <button class="w-10 h-10 rounded-full bg-em text-ink grid place-items-center" aria-label="Send"><i data-lucide="send" class="w-4 h-4"></i></button>
+        </form>
+      </div>
+      <!-- sheet -->
+      <div class="space-y-4">
+        <div class="rounded-2xl border border-line bg-ink overflow-hidden">
+          <div class="px-4 py-3 bg-slate2 border-b border-line flex items-center gap-2 text-sm font-semibold"><i data-lucide="table-2" class="w-4 h-4 text-em"></i>Google Sheet · Orders</div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs min-w-[460px]">
+              <thead class="text-slate-400"><tr class="border-b border-line"><th class="p-2.5 text-left">Name</th><th class="p-2.5 text-left">Phone</th><th class="p-2.5 text-left">Address</th><th class="p-2.5 text-left">Product</th><th class="p-2.5 text-left">Status</th></tr></thead>
+              <tbody><tr class="border-b border-line/50 text-slate-500"><td class="p-2.5">Sumi Akter</td><td class="p-2.5">017XXXXXXXX</td><td class="p-2.5">Mirpur, Dhaka</td><td class="p-2.5">Saree</td><td class="p-2.5">Sent</td></tr>
+              <tr><td id="c-name" class="cell p-2.5 text-slate-600">—</td><td id="c-phone" class="cell p-2.5 text-slate-600">—</td><td id="c-addr" class="cell p-2.5 text-slate-600">—</td><td id="c-prod" class="cell p-2.5 text-slate-600">—</td><td id="c-stat" class="cell p-2.5 text-slate-600">—</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+        <div id="alert" class="rounded-2xl border border-line bg-ink p-4 opacity-40 transition-opacity">
+          <div class="flex items-center gap-2 text-sm font-semibold"><i data-lucide="send" class="w-4 h-4 text-sky-400"></i>Telegram Alert</div>
+          <p id="alert-t" class="mt-2 text-sm text-slate-400" data-i18n="alert_wait"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section id="how" class="py-20 px-4">
+  <div class="max-w-6xl mx-auto rv">
+    <h2 class="text-3xl sm:text-4xl font-extrabold" data-i18n="how_h"></h2>
+    <div class="mt-10 grid md:grid-cols-3 gap-0 md:gap-0 border border-line rounded-2xl overflow-hidden">
+      <div class="p-6 md:border-r border-b md:border-b-0 border-line"><i data-lucide="plug" class="w-7 h-7 text-em"></i><div class="mt-4 text-xs text-slate-500">Step 1</div><h3 class="mt-1 font-bold text-lg" data-i18n="s1h"></h3><p class="mt-2 text-slate-400 text-sm leading-relaxed" data-i18n="s1p"></p></div>
+      <div class="p-6 md:border-r border-b md:border-b-0 border-line"><i data-lucide="messages-square" class="w-7 h-7 text-em"></i><div class="mt-4 text-xs text-slate-500">Step 2</div><h3 class="mt-1 font-bold text-lg" data-i18n="s2h"></h3><p class="mt-2 text-slate-400 text-sm leading-relaxed" data-i18n="s2p"></p></div>
+      <div class="p-6"><i data-lucide="bell-ring" class="w-7 h-7 text-em"></i><div class="mt-4 text-xs text-slate-500">Step 3</div><h3 class="mt-1 font-bold text-lg" data-i18n="s3h"></h3><p class="mt-2 text-slate-400 text-sm leading-relaxed" data-i18n="s3p"></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" class="py-20 px-4 bg-slate2/50 border-y border-line">
+  <div class="max-w-6xl mx-auto rv">
+    <h2 class="text-3xl sm:text-4xl font-extrabold" data-i18n="pr_h"></h2>
+    <p class="mt-3 text-slate-400" data-i18n="pr_p"></p>
+    <div class="mt-10 grid md:grid-cols-3 gap-5 items-stretch">
+      <div class="rounded-2xl border border-line bg-ink p-6 flex flex-col">
+        <h3 class="font-bold text-xl">Starter</h3><p class="text-sm text-slate-400" data-i18n="t1d"></p>
+        <div class="mt-5 text-4xl font-extrabold">৳8,000</div><div class="text-sm text-slate-400" data-i18n="setup"></div><div class="mt-1 text-lg font-semibold text-em">+ ৳2,000<span class="text-sm text-slate-400 font-normal" data-i18n="mo"></span></div>
+        <ul class="mt-6 space-y-3 text-sm flex-1">
+          <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-em mt-0.5 shrink-0"></i><span data-i18n="t1a"></span></li>
+          <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-em mt-0.5 shrink-0"></i><span data-i18n="t1b"></span></li>
+          <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-em mt-0.5 shrink-0"></i><span data-i18n="t1c"></span></li>
+        </ul>
+        <button onclick="pick('Starter')" class="mt-6 border border-em/60 text-em font-semibold py-3 rounded-xl hover:bg-em/10" data-i18n="choose"></button>
+      </div>
+      <div class="rounded-2xl border-2 border-em bg-ink p-6 flex flex-col relative md:-mt-3 md:mb-3">
+        <span class="absolute -top-3 left-6 bg-em text-ink text-xs font-bold px-3 py-1 rounded-full" data-i18n="popular"></span>
+        <h3 class="font-bold text-xl">Growth</h3><p class="text-sm text-slate-400" data-i18n="t2d"></p>
+        <div class="mt-5 text-4xl font-extrabold">৳15,000</div><div class="text-sm text-slate-400" data-i18n="setup"></div><div class="mt-1 text-lg font-semibold text-em">+ ৳3,500<span class="text-sm text-slate-400 font-normal" data-i18n="mo"></span></div>
+        <ul class="mt-6 space-y-3 text-sm flex-1">
+          <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-em mt-0.5 shrink-0"></i><span data-i18n="t2a"></span></li>
+          <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-em mt-0.5 shrink-0"></i><span data-i18n="t2b"></span></li>
+          <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-em mt-0.5 shrink-0"></i><span data-i18n="t2c"></span></li>
+        </ul>
+        <button onclick="pick('Growth')" class="mt-6 bg-em text-ink font-bold py-3 rounded-xl hover:brightness-110" data-i18n="choose"></button>
+      </div>
+      <div class="rounded-2xl border border-line bg-ink p-6 flex flex-col">
+        <h3 class="font-bold text-xl">Pro</h3><p class="text-sm text-slate-400" data-i18n="t3d"></p>
+        <div class="mt-5 text-4xl font-extrabold">৳25,000</div><div class="text-sm text-slate-400" data-i18n="setup"></div><div class="mt-1 text-lg font-semibold text-em">+ ৳5,000<span class="text-sm text-slate-400 font-normal" data-i18n="mo"></span></div>
+        <ul class="mt-6 space-y-3 text-sm flex-1">
+          <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-em mt-0.5 shrink-0"></i><span data-i18n="t3a"></span></li>
+          <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-em mt-0.5 shrink-0"></i><span data-i18n="t3b"></span></li>
+          <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-em mt-0.5 shrink-0"></i><span data-i18n="t3c"></span></li>
+        </ul>
+        <button onclick="pick('Pro')" class="mt-6 border border-em/60 text-em font-semibold py-3 rounded-xl hover:bg-em/10" data-i18n="choose"></button>
+      </div>
+    </div>
+    <p class="mt-6 text-xs text-slate-500" data-i18n="foot"></p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="py-20 px-4">
+  <div class="max-w-3xl mx-auto rv">
+    <h2 class="text-3xl sm:text-4xl font-extrabold" data-i18n="faq_h"></h2>
+    <div class="mt-8 divide-y divide-line border-y border-line">
+      <div><button class="faq-q w-full text-left py-5 flex justify-between gap-4 font-semibold" aria-expanded="false"><span data-i18n="q1"></span><i data-lucide="plus" class="w-5 h-5 text-em shrink-0"></i></button><div class="faq-a"><div><p class="pb-5 text-slate-400 leading-relaxed" data-i18n="a1"></p></div></div></div>
+      <div><button class="faq-q w-full text-left py-5 flex justify-between gap-4 font-semibold" aria-expanded="false"><span data-i18n="q2"></span><i data-lucide="plus" class="w-5 h-5 text-em shrink-0"></i></button><div class="faq-a"><div><p class="pb-5 text-slate-400 leading-relaxed" data-i18n="a2"></p></div></div></div>
+      <div><button class="faq-q w-full text-left py-5 flex justify-between gap-4 font-semibold" aria-expanded="false"><span data-i18n="q3"></span><i data-lucide="plus" class="w-5 h-5 text-em shrink-0"></i></button><div class="faq-a"><div><p class="pb-5 text-slate-400 leading-relaxed" data-i18n="a3"></p></div></div></div>
+      <div><button class="faq-q w-full text-left py-5 flex justify-between gap-4 font-semibold" aria-expanded="false"><span data-i18n="q4"></span><i data-lucide="plus" class="w-5 h-5 text-em shrink-0"></i></button><div class="faq-a"><div><p class="pb-5 text-slate-400 leading-relaxed" data-i18n="a4"></p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- LEAD FORM -->
+<section id="book" class="py-20 px-4 bg-slate2/50 border-t border-line">
+  <div class="max-w-xl mx-auto rv">
+    <h2 class="text-3xl sm:text-4xl font-extrabold" data-i18n="bk_h"></h2>
+    <p class="mt-3 text-slate-400" data-i18n="bk_p"></p>
+    <form id="lead" class="mt-8 space-y-4" novalidate>
+      <div><label class="text-sm font-medium" for="f-shop" data-i18n="f_shop"></label><input id="f-shop" class="mt-1.5 w-full bg-ink border border-line rounded-xl px-4 py-3" placeholder="Rupa Fashion House"><p class="err text-xs text-red-400 mt-1 hidden"></p></div>
+      <div><label class="text-sm font-medium" for="f-fb" data-i18n="f_fb"></label><input id="f-fb" class="mt-1.5 w-full bg-ink border border-line rounded-xl px-4 py-3" placeholder="facebook.com/yourpage"><p class="err text-xs text-red-400 mt-1 hidden"></p></div>
+      <div><label class="text-sm font-medium" for="f-wa" data-i18n="f_wa"></label><input id="f-wa" inputmode="tel" class="mt-1.5 w-full bg-ink border border-line rounded-xl px-4 py-3" placeholder="01XXXXXXXXX"><p class="err text-xs text-red-400 mt-1 hidden"></p></div>
+      <div><label class="text-sm font-medium" for="f-pkg" data-i18n="f_pkg"></label>
+        <select id="f-pkg" class="mt-1.5 w-full bg-ink border border-line rounded-xl px-4 py-3"><option value="">—</option><option>Starter — ৳8,000 + ৳2,000/mo</option><option>Growth — ৳15,000 + ৳3,500/mo</option><option>Pro — ৳25,000 + ৳5,000/mo</option></select><p class="err text-xs text-red-400 mt-1 hidden"></p></div>
+      <button class="w-full bg-em text-ink font-bold py-3.5 rounded-xl hover:brightness-110 flex items-center justify-center gap-2"><i data-lucide="message-circle" class="w-5 h-5"></i><span data-i18n="f_btn"></span></button>
+    </form>
+  </div>
+</section>
+</main>
+
+<!-- FOOTER -->
+<footer class="border-t border-line py-12 px-4">
+  <div class="max-w-6xl mx-auto grid sm:grid-cols-3 gap-8 text-sm text-slate-400">
+    <div><div class="font-extrabold text-slate-100 text-lg">Haldar Automation</div><p class="mt-2" data-i18n="ft_by"></p><p class="mt-1 flex items-center gap-1.5"><i data-lucide="map-pin" class="w-4 h-4 text-em"></i><span data-i18n="ft_loc"></span></p></div>
+    <div class="space-y-2"><a class="block hover:text-em" href="#how" data-i18n="nav_how"></a><a class="block hover:text-em" href="#demo" data-i18n="nav_demo"></a><a class="block hover:text-em" href="#pricing" data-i18n="nav_price"></a><a class="block hover:text-em" href="#faq" data-i18n="nav_faq"></a></div>
+    <div class="space-y-2"><a class="flex items-center gap-2 hover:text-em" href="mailto:manis.programmer@gmail.com"><i data-lucide="mail" class="w-4 h-4"></i>manis.programmer@gmail.com</a><a class="flex items-center gap-2 hover:text-em" href="https://wa.me/8801774460656" target="_blank" rel="noopener"><i data-lucide="phone" class="w-4 h-4"></i>+880 1774-460656</a><p data-i18n="ft_pay"></p></div>
+  </div>
+  <p class="max-w-6xl mx-auto mt-10 text-xs text-slate-600">© <span id="yr"></span> Haldar Automation</p>
+</footer>
+
+<a href="https://wa.me/8801774460656" target="_blank" rel="noopener" aria-label="WhatsApp" class="fixed bottom-5 right-5 z-50 w-14 h-14 rounded-full bg-[#25D366] text-white grid place-items-center shadow-lg hover:scale-105 transition-transform"><i data-lucide="message-circle" class="w-7 h-7"></i></a>
+
+<script>
+const WA='8801774460656';
+const D={
+nav_how:['How It Works','কীভাবে কাজ করে'],nav_demo:['Live Demo','লাইভ ডেমো'],nav_price:['Pricing','প্রাইসিং'],nav_faq:['FAQ','প্রশ্নোত্তর'],nav_cta:['WhatsApp Demo','হোয়াটসঅ্যাপ ডেমো'],
+h1:['Never lose a late-night Messenger or WhatsApp order again.','রাতের Messenger বা WhatsApp অর্ডার আর হারাবেন না।'],
+sub:['Our Bangla & Banglish AI bot replies in seconds, collects the customer’s name, phone and address, saves the order to Google Sheets, and pings you on Telegram.','আমাদের বাংলা ও Banglish AI বট কয়েক সেকেন্ডে রিপ্লাই দেয়, কাস্টমারের নাম, ফোন ও ঠিকানা নেয়, অর্ডার Google Sheets-এ সেভ করে এবং Telegram-এ আপনাকে জানিয়ে দেয়।'],
+cta1:['Get Free 1-Min Demo','ফ্রি ১ মিনিট ডেমো নিন'],cta2:['Try Interactive Chat','ইন্টারঅ্যাক্টিভ চ্যাট ট্রাই করুন'],
+b1:['24/7 Instant Reply','২৪/৭ ইনস্ট্যান্ট রিপ্লাই'],b2:['Bangla + Banglish Native','বাংলা + Banglish বোঝে'],b3:['bKash/Nagad Friendly','বিকাশ/নগদ ফ্রেন্ডলি'],
+demo_h:['Chat with the bot. Watch the order land in your sheet.','বটের সাথে চ্যাট করুন, শিটে অর্ডার আসতে দেখুন।'],
+demo_p:['Tap a quick reply or type your own message. This is a simulation of what your customers will see.','কুইক রিপ্লাই ট্যাপ করুন বা নিজে লিখুন। আপনার কাস্টমাররা ঠিক এভাবেই দেখবে।'],
+reset:['Restart','আবার শুরু'],ph_chat:['Type a message…','মেসেজ লিখুন…'],alert_wait:['Waiting for a confirmed order…','কনফার্মড অর্ডারের অপেক্ষায়…'],
+how_h:['Live in 3 steps','৩ ধাপে চালু'],
+s1h:['Connect your FB Page / Catalog','আপনার FB পেজ / ক্যাটালগ কানেক্ট করুন'],s1p:['Share your page, products, prices and delivery charges. We train the bot on your shop.','পেজ, প্রোডাক্ট, দাম ও ডেলিভারি চার্জ দিন। আমরা আপনার শপ অনুযায়ী বট ট্রেইন করি।'],
+s2h:['AI handles FAQs & captures orders','AI প্রশ্নের উত্তর দেয় ও অর্ডার নেয়'],s2p:['It answers “Price koto?” and “Delivery charge koto?”, then collects Name, Phone, Address and Product.','“Price koto?”, “Delivery charge koto?” এর উত্তর দেয়, তারপর নাম, ফোন, ঠিকানা ও প্রোডাক্ট সংগ্রহ করে।'],
+s3h:['Auto-sync to Sheets + instant alert','অটো Sheets সিঙ্ক + ইনস্ট্যান্ট অ্যালার্ট'],s3p:['Confirmed orders go to Google Sheets in a Pathao/Steadfast-ready format. You get a Telegram/WhatsApp alert.','কনফার্মড অর্ডার Pathao/Steadfast-রেডি ফরম্যাটে Google Sheets-এ যায়। আপনি Telegram/WhatsApp অ্যালার্ট পান।'],
+pr_h:['Simple pricing in BDT','সহজ প্রাইসিং, টাকায়'],pr_p:['One-time setup plus a monthly fee. No hidden charges.','একবারের সেটআপ ফি ও মাসিক ফি। কোনো লুকানো চার্জ নেই।'],
+setup:['one-time setup','একবারের সেটআপ'],mo:['/month','/মাস'],choose:['Choose this plan','এই প্ল্যান নিন'],popular:['Most Popular','সবচেয়ে জনপ্রিয়'],
+t1d:['Messenger only','শুধু Messenger'],t1a:['AI Banglish FAQ replies','AI Banglish FAQ রিপ্লাই'],t1b:['Order capture to Google Sheets','Google Sheets-এ অর্ডার সেভ'],t1c:['Telegram alert for every order','প্রতিটি অর্ডারে Telegram অ্যালার্ট'],
+t2d:['Messenger + WhatsApp','Messenger + WhatsApp'],t2a:['Everything in Starter','Starter-এর সবকিছু'],t2b:['COD confirmation flow','COD কনফার্মেশন ফ্লো'],t2c:['Courier-ready Sheet format','কুরিয়ার-রেডি শিট ফরম্যাট'],
+t3d:['Full automation','ফুল অটোমেশন'],t3a:['Multi-product catalog sync','মাল্টি-প্রোডাক্ট ক্যাটালগ সিঙ্ক'],t3b:['Follow-up reminders','ফলো-আপ রিমাইন্ডার'],t3c:['Human handoff dashboard','হিউম্যান হ্যান্ডঅফ ড্যাশবোর্ড'],
+foot:['Meta WhatsApp API message charges (if applicable) are billed directly by Meta.','Meta WhatsApp API মেসেজ চার্জ (প্রযোজ্য হলে) সরাসরি Meta বিল করে।'],
+faq_h:['Questions sellers ask us','বিক্রেতারা যা জিজ্ঞেস করেন'],
+q1:['Does it understand Banglish?','এটা কি Banglish বোঝে?'],a1:['Yes. It reads Bangla, English and Banglish like “dam koto”, “kal pabo?” or “Mirpur e delivery hobe?”, and replies in the same style. We also add your shop’s own words during setup.','হ্যাঁ। “dam koto”, “kal pabo?”, “Mirpur e delivery hobe?” এর মতো বাংলা, ইংরেজি ও Banglish বোঝে এবং একই স্টাইলে উত্তর দেয়। সেটআপের সময় আপনার শপের নিজস্ব শব্দও যোগ করা হয়।'],
+q2:['Can I stop fake orders?','ভুয়া অর্ডার কি ঠেকানো যায়?'],a2:['It can reduce them a lot. The COD confirmation flow (Growth and Pro) asks the customer to confirm their phone and address before the order is marked ready. No tool can stop every fake order, but you get cleaner data to decide with.','অনেকটাই কমানো যায়। COD কনফার্মেশন ফ্লো (Growth ও Pro) অর্ডার রেডি করার আগে কাস্টমারকে ফোন ও ঠিকানা কনফার্ম করতে বলে। কোনো টুলই ১০০% ভুয়া অর্ডার ঠেকাতে পারে না, তবে আপনি পরিষ্কার ডেটা পান।'],
+q3:['How long does setup take?','সেটআপ করতে কত সময় লাগে?'],a3:['Usually 3–5 working days after we receive your products, prices and page access. Larger catalogs can take longer, and we tell you upfront.','প্রোডাক্ট, দাম ও পেজ অ্যাক্সেস পাওয়ার পর সাধারণত ৩–৫ কর্মদিবস। বড় ক্যাটালগে বেশি সময় লাগতে পারে, আমরা আগেই জানিয়ে দিই।'],
+q4:['How do I pay?','পেমেন্ট কীভাবে করব?'],a4:['bKash, Nagad or bank transfer. Setup fee is paid before we start, and the monthly fee is paid each month.','বিকাশ, নগদ বা ব্যাংক ট্রান্সফার। কাজ শুরুর আগে সেটআপ ফি, এরপর প্রতি মাসে মাসিক ফি দিতে হয়।'],
+bk_h:['Book your free demo','ফ্রি ডেমো বুক করুন'],bk_p:['Fill this in and we’ll open WhatsApp with your details ready to send.','ফর্মটি পূরণ করুন, আপনার তথ্যসহ WhatsApp খুলে যাবে।'],
+f_shop:['Shop / Page name','শপ / পেজের নাম'],f_fb:['Facebook Page link','Facebook পেজের লিংক'],f_wa:['Your WhatsApp number','আপনার WhatsApp নম্বর'],f_pkg:['Package','প্যাকেজ'],f_btn:['Send on WhatsApp','WhatsApp-এ পাঠান'],
+ft_by:['Founded by Manish Haldar','প্রতিষ্ঠাতা: মনীশ হালদার'],ft_loc:['Bangladesh · serving F-Commerce & SMBs nationwide','বাংলাদেশ · সারাদেশে F-Commerce ও SMB সেবা'],ft_pay:['bKash, Nagad & Bank Transfer accepted','বিকাশ, নগদ ও ব্যাংক ট্রান্সফার গ্রহণযোগ্য'],
+e_shop:['Enter your shop or page name.','শপ বা পেজের নাম লিখুন।'],e_fb:['Enter a valid Facebook link, like facebook.com/yourpage.','সঠিক Facebook লিংক দিন, যেমন facebook.com/yourpage।'],e_wa:['Enter a valid Bangladeshi number, like 01712345678.','সঠিক বাংলাদেশি নম্বর দিন, যেমন 01712345678।'],e_pkg:['Choose a package.','একটি প্যাকেজ বেছে নিন।']
+};
+let lang='en';
+const t=k=>D[k][lang==='en'?0:1];
+function setLang(l){
+  lang=l;document.documentElement.lang=l;
+  document.querySelectorAll('[data-i18n]').forEach(e=>e.textContent=t(e.dataset.i18n));
+  document.querySelectorAll('[data-i18n-ph]').forEach(e=>e.placeholder=t(e.dataset.i18nPh));
+  ['en','bn'].forEach(x=>{const b=document.getElementById('l-'+x);b.className='px-3 py-1.5 '+(x===l?'bg-em text-ink':'text-slate-300')});
+  try{localStorage.setItem('lang',l)}catch(e){}
+}
+
+/* ---------- Chat demo ---------- */
+const chat=document.getElementById('chat'),chips=document.getElementById('chips'),cin=document.getElementById('cin');
+let st,order;
+const PRODUCTS=['Cotton Panjabi','Jamdani Saree','Leather Wallet'];
+const PRICES={'Cotton Panjabi':'৳1,450','Jamdani Saree':'৳3,200','Leather Wallet':'৳650'};
+function bubble(txt,who){
+  const d=document.createElement('div');d.className='msg flex '+(who==='me'?'justify-end':'');
+  const b=document.createElement('div');b.className='max-w-[80%] px-3.5 py-2 rounded-2xl leading-relaxed '+(who==='me'?'bg-em text-ink rounded-br-sm':'bg-slate2 border border-line rounded-bl-sm');
+  b.textContent=txt;d.appendChild(b);chat.appendChild(d);chat.scrollTop=chat.scrollHeight;
+}
+function bot(txt,after){
+  const d=document.createElement('div');d.className='flex';d.innerHTML='<div class="bg-slate2 border border-line px-4 py-3 rounded-2xl rounded-bl-sm flex gap-1"><span class="dot w-1.5 h-1.5 rounded-full bg-slate-400"></span><span class="dot w-1.5 h-1.5 rounded-full bg-slate-400"></span><span class="dot w-1.5 h-1.5 rounded-full bg-slate-400"></span></div>';
+  chat.appendChild(d);chat.scrollTop=chat.scrollHeight;
+  setTimeout(()=>{d.remove();bubble(txt,'bot');after&&after()},650);
+}
+function setChips(list){
+  chips.innerHTML='';
+  list.forEach(c=>{const b=document.createElement('button');b.type='button';b.textContent=c;b.className='text-xs border border-em/50 text-em rounded-full px-3 py-1.5 hover:bg-em/10';b.onclick=()=>send(c);chips.appendChild(b)});
+}
+function cell(id,v){const e=document.getElementById(id);e.textContent=v;e.classList.remove('text-slate-600');e.classList.add('text-slate-100','flash');setTimeout(()=>e.classList.remove('flash'),1200)}
+function resetChat(){
+  chat.innerHTML='';st='idle';order={};
+  ['name','phone','addr','prod','stat'].forEach(k=>{const e=document.getElementById('c-'+k);e.textContent='—';e.className='cell p-2.5 text-slate-600'});
+  document.getElementById('alert').style.opacity='.4';
+  document.getElementById('alert-t').textContent=t('alert_wait');
+  bubble('Assalamu alaikum! Rupa Fashion House e swagotom 😊 Ami apnar AI assistant. Ki jante chan?','bot');
+  setChips(['Price koto?','Inside Dhaka delivery?','Order korte chai']);
+}
+function send(txt){
+  txt=txt.trim();if(!txt)return;cin.value='';bubble(txt,'me');chips.innerHTML='';
+  const l=txt.toLowerCase();
+  if(st==='prod'){ // typed or chosen product
+    const p=PRODUCTS.find(x=>l.includes(x.toLowerCase().split(' ')[0]))||txt;
+    order.prod=p;cell('c-prod',p);st='name';
+    return bot('Darun choice! '+p+' — '+(PRICES[p]||'')+'. Apnar naam ta bolben?',()=>setChips(['Rahim Uddin','Nusrat Jahan']));
+  }
+  if(st==='name'){order.name=txt;cell('c-name',txt);st='phone';return bot('Thik ache '+txt+'. Apnar phone number ta din.',()=>setChips(['01712345678']));}
+  if(st==='phone'){
+    const ph=txt.replace(/[\s-]/g,'');
+    if(!/^(\+?880|0)?1[3-9]\d{8}$/.test(ph))return bot('Number ta thik lagche na. 11 digit er number din, jemon 01712345678.',()=>setChips(['01712345678']));
+    order.phone=ph;cell('c-phone',ph);st='addr';return bot('Dhonnobad! Ebar puro delivery address ta din.',()=>setChips(['House 12, Road 5, Mirpur, Dhaka']));
+  }
+  if(st==='addr'){
+    order.addr=txt;cell('c-addr',txt);st='done';
+    const dhaka=/dhaka|mirpur|uttara|dhanmondi|gulshan|mohammadpur|banani/i.test(txt);
+    const fee=dhaka?'৳70':'৳130';
+    return bot('Order confirmed ✅ '+order.prod+' ('+PRICES[order.prod||'']+') + delivery '+fee+'. Cash on delivery. Amader team apnake call korbe. Dhonnobad!',()=>{
+      cell('c-stat','Confirmed · COD');
+      const a=document.getElementById('alert');a.style.opacity='1';
+      document.getElementById('alert-t').textContent='🛒 New order: '+order.name+' · '+order.phone+' · '+order.prod+' · '+order.addr;
+      setChips(['Price koto?']);
+    });
+  }
+  if(/order|kinbo|nibo|chai/.test(l)){st='prod';return bot('Boleen kon product ta nite chan?',()=>setChips(PRODUCTS));}
+  if(/price|dam|koto|দাম/.test(l)&&!/delivery|charge/.test(l))return bot('Amader Cotton Panjabi ৳1,450, Jamdani Saree ৳3,200, Leather Wallet ৳650. Order korte chaile bolun 🙂',()=>setChips(['Inside Dhaka delivery?','Order korte chai']));
+  if(/delivery|charge|dhaka/.test(l))return bot('Dhaka er bhitore delivery charge ৳70, Dhaka er baire ৳130. Shobar jonno Cash on Delivery ache. 2-3 diner moddhe pabena.',()=>setChips(['Price koto?','Order korte chai']));
+  bot('Ami price, delivery ba order niye help korte pari. Niche theke ekta select korun 🙂',()=>setChips(['Price koto?','Inside Dhaka delivery?','Order korte chai']));
+}
+document.getElementById('cform').addEventListener('submit',e=>{e.preventDefault();send(cin.value)});
+
+/* ---------- FAQ ---------- */
+document.querySelectorAll('.faq-q').forEach(b=>b.addEventListener('click',()=>{
+  const a=b.nextElementSibling,open=!a.classList.contains('open');
+  document.querySelectorAll('.faq-a').forEach(x=>x.classList.remove('open'));
+  document.querySelectorAll('.faq-q').forEach(x=>{x.setAttribute('aria-expanded','false');x.querySelector('svg,i').style.transform=''});
+  if(open){a.classList.add('open');b.setAttribute('aria-expanded','true');b.querySelector('svg,i').style.transform='rotate(45deg)'}
+}));
+
+/* ---------- Lead form ---------- */
+function pick(p){const s=document.getElementById('f-pkg');[...s.options].forEach(o=>{if(o.text.startsWith(p))s.value=o.value});document.getElementById('book').scrollIntoView()}
+document.getElementById('lead').addEventListener('submit',e=>{
+  e.preventDefault();
+  const shop=document.getElementById('f-shop'),fb=document.getElementById('f-fb'),wa=document.getElementById('f-wa'),pkg=document.getElementById('f-pkg');
+  const checks=[[shop,shop.value.trim().length>1,'e_shop'],[fb,/(facebook\.com|fb\.com|fb\.me)\/\S+/i.test(fb.value.trim()),'e_fb'],[wa,/^(\+?880|0)?1[3-9]\d{8}$/.test(wa.value.replace(/[\s-]/g,'')),'e_wa'],[pkg,!!pkg.value,'e_pkg']];
+  let ok=true;
+  checks.forEach(([el,valid,k])=>{const p=el.parentElement.querySelector('.err');if(valid){p.classList.add('hidden')}else{ok=false;p.textContent=t(k);p.classList.remove('hidden')}});
+  if(!ok)return;
+  const msg=`Assalamu alaikum! I want a demo of the AI order bot.\n\nShop/Page: ${shop.value.trim()}\nFacebook: ${fb.value.trim()}\nWhatsApp: ${wa.value.trim()}\nPackage: ${pkg.value}`;
+  window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`,'_blank','noopener');
+});
+
+/* ---------- Init ---------- */
+document.getElementById('yr').textContent=new Date().getFullYear();
+let saved='en';try{saved=localStorage.getItem('lang')||'en'}catch(e){}
+setLang(saved);resetChat();lucide.createIcons();
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.08});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+</script>
+</body>
+</html>
